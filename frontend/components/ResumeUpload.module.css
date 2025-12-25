@@ -1,0 +1,117 @@
+.uploadContainer {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.dropZone {
+    border: 2px dashed rgba(99, 102, 241, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-3xl);
+    text-align: center;
+    transition: all var(--transition-base);
+    background: var(--gradient-card);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.dropZone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.dropZone:hover {
+    border-color: rgba(99, 102, 241, 0.6);
+    background: var(--gradient-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+}
+
+.dropZone.dragging {
+    border-color: var(--color-accent-primary);
+    background: var(--gradient-hover);
+    transform: scale(1.02);
+}
+
+.dropZone.dragging::before {
+    opacity: 0.1;
+}
+
+.dropZone.uploading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.fileInput {
+    display: none;
+}
+
+.uploadLabel {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.uploadIcon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-primary);
+    transition: all var(--transition-base);
+}
+
+.dropZone:hover .uploadIcon {
+    transform: translateY(-8px);
+    color: var(--color-accent-secondary);
+}
+
+.uploadTitle {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.uploadDescription {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+.uploadHint {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+.uploadSize {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+}
+
+@media (max-width: 768px) {
+    .dropZone {
+        padding: var(--spacing-2xl);
+    }
+
+    .uploadIcon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .uploadTitle {
+        font-size: var(--font-size-xl);
+    }
+}
